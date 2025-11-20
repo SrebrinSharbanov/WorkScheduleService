@@ -39,5 +39,5 @@ build/
 Thumbs.db
 
 ### Work Schedule Files ###
-work-schedules/
+# work-schedules/ - commented out to allow committing example files
 
