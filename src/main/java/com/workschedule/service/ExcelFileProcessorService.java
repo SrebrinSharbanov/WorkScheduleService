@@ -32,7 +32,6 @@ public class ExcelFileProcessorService {
 			Sheet sheet = workbook.getSheetAt(0);
 			log.debug("Excel sheet has {} rows", sheet.getLastRowNum() + 1);
 
-			// Skip header row (row 0), start from row 1
 			for (int i = 1; i <= sheet.getLastRowNum(); i++) {
 				Row row = sheet.getRow(i);
 				if (row == null) {
@@ -58,7 +57,6 @@ public class ExcelFileProcessorService {
 	}
 
 	private WorkSchedule parseRow(Row row) throws FileProcessingException {
-		// Read all cell values into array
 		Object[] values = new Object[9];
 		for (int col = 0; col < 9; col++) {
 			Cell cell = row.getCell(col);

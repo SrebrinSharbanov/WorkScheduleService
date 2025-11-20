@@ -45,15 +45,12 @@ public class ScheduleFileProcessor {
 
 		File processingFile = null;
 		try {
-			// 1. Move file to processing directory
 			processingFile = moveToProcessing(file);
 			log.debug("File moved to processing: {}", processingFile.getAbsolutePath());
 
-			// 2. Parse Excel file
 			List<WorkSchedule> schedules = excelFileProcessorService.processExcelFile(processingFile);
 			log.debug("Parsed {} schedules from file", schedules.size());
 
-			// 3. Save/Update schedules (upsert logic)
 			for (WorkSchedule schedule : schedules) {
 				workScheduleService.saveOrUpdateWorkSchedule(schedule);
 			}
@@ -61,7 +58,6 @@ public class ScheduleFileProcessor {
 			log.info("Successfully processed file: {} - {} records saved/updated", 
 					processingFile.getName(), schedules.size());
 
-			// 4. Publish event for successful processing
 			eventPublisher.publishEvent(
 				new ScheduleFileProcessedEvent(this, processingFile, schedules.size(), true)
 			);
@@ -69,7 +65,6 @@ public class ScheduleFileProcessor {
 		} catch (Exception e) {
 			log.error("Error processing file: {}", file.getName(), e);
 			
-			// Publish event for failed processing
 			File errorFile = processingFile != null ? processingFile : file;
 			eventPublisher.publishEvent(
 				new ScheduleFileProcessedEvent(this, errorFile, 0, false)
